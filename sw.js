@@ -1,6 +1,6 @@
-/* Space Privateer v0.4.6: cache only this app's own files. No third-party requests. */
+/* Space Privateer v0.5.5: cache only this app's own files. No third-party requests. */
 const PREFIX='space-privateer:'+self.registration.scope+':';
-const CACHE=PREFIX+'0.4.6';
+const CACHE=PREFIX+'0.5.5';
 const INDEX=new URL('index.html',self.registration.scope).href;
 const ASSETS=['manifest.webmanifest','icon-192.png','icon-512.png'].map(x=>new URL(x,self.registration.scope).href);
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll([INDEX,...ASSETS].map(url=>new Request(url,{cache:'reload'}))))));
